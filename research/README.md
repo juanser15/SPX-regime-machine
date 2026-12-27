@@ -14,3 +14,19 @@ python research/era_vol_study.py --offline  # rerun on the CSVs in data/
 
 Outputs go to `research/output/`: `era_stats.csv`, `vix_bucket_mix.csv`,
 `eras_overview.png`, `vix_by_era.png`.
+
+## hmm_90s_test.py
+
+Runs the VRP HMM regime model (2-state Gaussian HMM on VIX(t-21) - RV21(t),
+504-day rolling window, Viterbi terminal state, lag 2, 5 bps) unchanged on the
+full history since 1990, and reports performance by period. `--variant vxo`
+swaps VIX for VXO (the pre-2003 VIX methodology) to test whether the VIX
+back-calculation matters.
+
+```
+python research/hmm_90s_test.py --variant vix   # exact daily refit, ~2 min on 4 cores
+python research/hmm_90s_test.py --variant vxo
+```
+
+Outputs: `hmm_periods_<variant>_step1.csv`, `hmm_labels_<variant>_step1.csv`,
+`hmm_since_1992_<variant>_step1.png`.
