@@ -30,3 +30,13 @@ python research/hmm_90s_test.py --variant vxo
 
 Outputs: `hmm_periods_<variant>_step1.csv`, `hmm_labels_<variant>_step1.csv`,
 `hmm_since_1992_<variant>_step1.png`.
+
+## updown_beta.py
+
+Up-market and down-market beta and capture ratios of the HMM strategy vs SPX,
+by period and rolling (252-day on daily returns, 36-month on monthly returns).
+Run after `hmm_90s_test.py`.
+
+```
+python research/updown_beta.py --variant vix
+```
