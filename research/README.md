@@ -56,3 +56,11 @@ collar), VXTH (VIX tail hedge), BXM (buy-write), PUT (put-write). Per-period
 metrics, monthly up/down beta, and fall/rebound in every SPX drawdown > 10%.
 Data: `data/cboe_*.csv` from cdn.cboe.com, `data/spxtr.csv` (^SP500TR),
 `data/tbill3m.csv` (FRED DTB3).
+
+## tail_regimes.py
+
+Counts and sizes SPX tail events per period and per calendar year (days
+<= -2.5%, vol-adjusted 3-sigma days, total tail loss, worst 10-day return, max
+drawdown, clustering) and relates them to the HMM's excess return and
+drawdown saved vs SPX TR (PPUT and VXTH alongside). Groups years by tail count
+and reports Spearman correlations. Run after `hmm_90s_test.py`.
