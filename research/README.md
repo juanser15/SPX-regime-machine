@@ -40,3 +40,10 @@ Run after `hmm_90s_test.py`.
 ```
 python research/updown_beta.py --variant vix
 ```
+
+## tail_events.py
+
+Tail risk by period: worst day/month, daily CVaR 1%, weekly CVaR 5%, skew; how
+the strategy did on SPX's worst and best 2% of days, weeks and months
+(thresholds fixed on the full sample); and every SPX drawdown deeper than 10%
+since 1992 (fall and rebound, strategy vs SPX). Run after `hmm_90s_test.py`.
