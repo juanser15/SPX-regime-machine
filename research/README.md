@@ -47,3 +47,12 @@ Tail risk by period: worst day/month, daily CVaR 1%, weekly CVaR 5%, skew; how
 the strategy did on SPX's worst and best 2% of days, weeks and months
 (thresholds fixed on the full sample); and every SPX drawdown deeper than 10%
 since 1992 (fall and rebound, strategy vs SPX). Run after `hmm_90s_test.py`.
+
+## vs_option_hedges.py
+
+HMM risk-on/off (on SPX total return, cash at 0% or at the 3-month T-bill) vs
+Cboe option-strategy indices: PPUT (5% put protection), CLLZ (zero-cost
+collar), VXTH (VIX tail hedge), BXM (buy-write), PUT (put-write). Per-period
+metrics, monthly up/down beta, and fall/rebound in every SPX drawdown > 10%.
+Data: `data/cboe_*.csv` from cdn.cboe.com, `data/spxtr.csv` (^SP500TR),
+`data/tbill3m.csv` (FRED DTB3).
