@@ -1,0 +1,25 @@
+trend_signal,trend,hmm,share_%,fwd21_ret_ann_%,fwd21_vol_%,tail_days_per_21d,P(fwd21 < -5%)_%
+SMA200,trend down,HMM off,11.052,5.214,25.704,1.328,16.615
+SMA200,trend down,HMM on,12.614,8.935,21.789,0.863,20.253
+SMA200,trend up,HMM off,22.183,6.386,13.785,0.306,5.964
+SMA200,trend up,HMM on,54.151,11.757,12.604,0.197,5.434
+SMA50>SMA200,trend down,HMM off,9.615,2.017,23.61,1.134,16.37
+SMA50>SMA200,trend down,HMM on,13.561,6.674,20.863,0.833,19.428
+SMA50>SMA200,trend up,HMM off,23.62,7.616,15.363,0.448,6.712
+SMA50>SMA200,trend up,HMM on,53.205,12.384,12.676,0.192,5.38
+10-month SMA,trend down,HMM off,9.455,1.116,25.325,1.316,17.973
+10-month SMA,trend down,HMM on,12.956,9.639,21.17,0.851,19.542
+10-month SMA,trend up,HMM off,23.78,7.937,14.736,0.38,6.139
+10-month SMA,trend up,HMM on,53.809,11.606,12.694,0.195,5.511
+TSMOM 12m,trend down,HMM off,10.071,4.7,23.671,1.068,15.629
+TSMOM 12m,trend down,HMM on,13.481,6.374,19.908,0.722,17.936
+TSMOM 12m,trend up,HMM off,23.164,6.559,15.174,0.463,6.844
+TSMOM 12m,trend up,HMM on,53.285,12.451,12.93,0.221,5.779
+Drawdown > -10%,trend down,HMM off,8.497,3.196,27.633,1.498,17.584
+Drawdown > -10%,trend down,HMM on,9.991,8.235,24.049,1.038,22.032
+Drawdown > -10%,trend up,HMM off,24.738,6.958,14.354,0.354,6.731
+Drawdown > -10%,trend up,HMM on,56.775,11.75,12.631,0.196,5.806
+Credit spread < 1y mean,trend down,HMM off,18.796,8.419,20.749,0.91,12.379
+Credit spread < 1y mean,trend down,HMM on,26.243,8.293,17.315,0.528,13.385
+Credit spread < 1y mean,trend up,HMM off,14.439,2.843,13.843,0.303,5.766
+Credit spread < 1y mean,trend up,HMM on,40.522,13.122,12.412,0.189,4.897

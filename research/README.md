@@ -64,3 +64,18 @@ Counts and sizes SPX tail events per period and per calendar year (days
 drawdown, clustering) and relates them to the HMM's excess return and
 drawdown saved vs SPX TR (PPUT and VXTH alongside). Groups years by tail count
 and reports Spearman correlations. Run after `hmm_90s_test.py`.
+
+## Trend x HMM study (multi-horizon)
+
+- `lib.py`: shared data loading, causal signals (SMA, 10-month SMA, SMA cross,
+  TSMOM, drawdown, credit spread, yield curve, HMM, raw VRP), backtest (lag 2,
+  5 bps, T-bill cash, SPX price basis) and metrics.
+- `trend_signals.py`: long/mid-term trend signals since 1955: forward returns
+  by state, backtests by era, lookback robustness.
+- `trend_x_hmm.py`: 2x2 states (trend x HMM) since 1992 and combination rules
+  (AND, OR, average).
+- `trend_x_hmm_robustness.py`: lookback grid for trend AND HMM, block
+  bootstrap of Sharpe differences, equity chart.
+
+Run from `research/` after `hmm_90s_test.py`. Extra data: `data/baa10y.csv`,
+`data/t10y3m.csv` (FRED).
