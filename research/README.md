@@ -79,3 +79,7 @@ and reports Spearman correlations. Run after `hmm_90s_test.py`.
 
 Run from `research/` after `hmm_90s_test.py`. Extra data: `data/baa10y.csv`,
 `data/t10y3m.csv` (FRED).
+- `slow_hmm.py`: slow weekly regime HMM (price only, 2 or 3 states, expanding
+  window, filtered probability), labels to `slow_hmm_<k>state.csv`.
+- `multiscale.py`: slow HMM vs trend since 1960; background x fast HMM with
+  AND and graded exposure; vol targeting; tail buckets.

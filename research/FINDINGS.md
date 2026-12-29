@@ -160,6 +160,52 @@ Calendar years grouped by the number of SPX TR days at or below -2.5%:
 - The plain tail count predicts the edge better than vol-adjusted 3-sigma days
   (+0.63 vs +0.28). What pays is a run of large down days, not single surprises.
 
+### 2.7 Multi-horizon, round 1: trend signals and trend x HMM (`trend_signals.py`, `trend_x_hmm.py`, `trend_x_hmm_robustness.py`)
+
+Basis: SPX price, T-bill when out of the market, lag 2, 5 bps.
+
+- **Trend signals since 1955 predict risk, not return.** In a downtrend the next
+  21 days have higher vol (17% vs 12%), about 3x the tail days and more than
+  twice the chance of a >5% monthly loss. Forward 12-month returns are similar.
+- **They fix the HMM's blind spot.** Max drawdown in 2000-02 falls to -11% to
+  -22% (B&H -49%), and in the 1970s to -13% to -17% (B&H -48%). SMA200 since
+  1955: excess Sharpe 0.40 vs 0.28, max drawdown -22% vs -57%. Fast lookbacks
+  (SMA100, 6-month TSMOM) are worse. The yield curve is useless for timing.
+- **2x2 states since 1992 (SMA200 x HMM):** downtrends carry high vol and tail
+  risk whatever the HMM says. In uptrends an HMM risk-off barely raises risk
+  but cuts forward return (6.4% vs 11.8% a year): these are vol shocks inside
+  bull markets.
+- **The combination that works is AND (both must be risk-on), not OR.**
+  1992-today, TSMOM 12m AND HMM: CAGR 8.5% (B&H 8.7%) while invested 53% of
+  the time, excess Sharpe 0.63 (B&H 0.41, HMM 0.55), max drawdown -13% (B&H
+  -57%, HMM -52%), +2.1% a year in 2000-02. OR ("HMM only acts in downtrends")
+  keeps the -50% to -58% drawdowns.
+- **Robust:** SMA 150-300 and TSMOM 9-15 months AND HMM all give max drawdown
+  -12% to -20% and Sharpe 0.53-0.63.
+- **Not proven:** block bootstrap gives Sharpe gains vs B&H of +0.16 to +0.23
+  (p 0.05-0.16) and vs HMM only of +0.02 to +0.09 (not significant). The robust
+  gain is drawdown, not risk-adjusted return. HMM only still ends with more
+  wealth since 2007.
+
+### 2.8 Multi-horizon, round 2: slow HMM, graded exposure, vol targeting (`slow_hmm.py`, `multiscale.py`)
+
+- **Slow HMM** (weekly 4-week return and 13-week log vol, 2 or 3 states,
+  expanding window, filtered probability): it does not beat simple trend rules.
+  Since 1960 its excess Sharpe is 0.15-0.23 vs SMA200 0.38. It is very slow,
+  invested only 42-57% of the time, and misses recoveries (1960s, 2009-12). It
+  was fully out for all of 2000-02, but that alone does not make up for it.
+- **Graded exposure** by 2x2 cell (half in when only one layer is risk-off,
+  etc.) does not beat the plain AND on a risk-adjusted basis. "Average"
+  exposure raises CAGR but brings back -27% to -35% drawdowns.
+- **Vol targeting** (12%, EWMA) on top of AND cuts drawdown slightly but lowers
+  Sharpe and return. On its own it barely improves on B&H (Sharpe 0.44 vs 0.41).
+- **Tail buckets:** trend AND HMM earns more than the HMM in years with 5-12
+  tail days (+6.3 pp vs +2.4 pp, this is where 2000-02 sits), less in extreme
+  years (+10.8 vs +16.7) and still loses 5-7 pp in calm years.
+- **Conclusion of round 2:** the simplest combination wins. 12-month TSMOM or a
+  10-month SMA, AND the fast VRP HMM. Extra complexity (slow HMM, grading, vol
+  targeting) adds nothing robust.
+
 ## 3. Conclusions
 
 1. **The colleague is right on the numbers.** Run unchanged, the model trails
@@ -175,17 +221,22 @@ Calendar years grouped by the number of SPX TR days at or below -2.5%:
    and the model beats both buy & hold and every Cboe option-hedge index.
 5. **The price of protection** is missing about half of the best rally days and
    lagging in calm, low-tail years (about -5 pp a year).
+6. **Two horizons are better than one,** as independent vetoes. A long-term
+   trend filter (12-month TSMOM or 10-month SMA) catches slow bears; the VRP HMM
+   catches vol shocks inside bull markets. Requiring both to be risk-on keeps
+   B&H-like returns with max drawdown around -13% to -18% since 1992. The gain
+   is in drawdown; the Sharpe gain is not statistically significant yet.
 
 ## 4. Next steps
 
-1. Cover slow bears: add a trend or drawdown filter (e.g., SPX below its 200-day
-   average), or a small PPUT/VXTH allocation, and retest 2000-02.
-2. Stay invested when the HMM's two states are not clearly separated (fixes
-   calm regimes like 1992-94).
-3. Build a real-time tail-intensity measure (e.g., -2.5% days in the last 3
-   months) and test whether it adds information on top of the VRP state.
-4. Rerun the notebook's Part III robustness tests (bootstrap significance,
-   leave-one-crisis-out) on the 1992-today sample.
+1. Cut the cost in calm years (-5 to -7 pp): stay invested when the HMM's two
+   states are not clearly separated, or require confirmation before going out.
+2. More fast signals: VIX term structure (VIX/VIX3M, from 2007), breadth,
+   high-yield spreads, and a real-time tail-intensity measure.
+3. Out-of-sample checks: apply the same rules unchanged to other indices
+   (Nasdaq, Russell 2000, Europe), walk-forward the choice of rule, and
+   leave-one-crisis-out.
+4. A small PPUT/VXTH allocation alongside, for the extreme crash years.
 
 ## 5. Files
 
@@ -197,8 +248,15 @@ Calendar years grouped by the number of SPX TR days at or below -2.5%:
 | `research/tail_events.py` | Tail metrics, tail days, drawdown episodes |
 | `research/vs_option_hedges.py` | HMM vs Cboe PPUT, CLLZ, VXTH, BXM, PUT |
 | `research/tail_regimes.py` | Tail count and size by period/year vs HMM edge |
+| `research/lib.py` | Shared data, causal signals, backtest and metrics |
+| `research/trend_signals.py` | Trend signals since 1955 by era, robustness |
+| `research/trend_x_hmm.py` | 2x2 trend x HMM states and AND/OR/average rules |
+| `research/trend_x_hmm_robustness.py` | Lookback grid and block bootstrap for AND |
+| `research/slow_hmm.py` | Slow weekly regime HMM (2 or 3 states) |
+| `research/multiscale.py` | Slow HMM, graded exposure, vol targeting, tail buckets |
 
 Outputs (tables and charts) are in `research/output/`. Data is in `data/`.
 `research/README.md` has the run commands. Run order: `era_vol_study.py`, then
-`hmm_90s_test.py` (needed by the others), then any of the rest. Requirements:
+`hmm_90s_test.py` (needed by the others), then any of the rest; the
+multi-horizon scripts run from `research/` (`slow_hmm.py` before `multiscale.py`). Requirements:
 Python 3.11+, `pandas numpy matplotlib hmmlearn yfinance`.
