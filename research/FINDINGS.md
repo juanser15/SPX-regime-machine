@@ -206,6 +206,32 @@ Basis: SPX price, T-bill when out of the market, lag 2, 5 bps.
   10-month SMA, AND the fast VRP HMM. Extra complexity (slow HMM, grading, vol
   targeting) adds nothing robust.
 
+### 2.9 Multi-horizon, round 3: better fast layer and out-of-sample indices (`round3_fast_layer.py`, `oos_indices.py`)
+
+Base: TSMOM 12m AND a fast layer, SPX price, T-bill cash, lag 2, 5 bps.
+
+- **The VRP HMM is still the best fast layer.** Alternatives, 1992-today
+  (excess Sharpe / max drawdown): HMM 0.63 / -13%; HMM confirmed 3 days 0.66 /
+  -14% (slightly better, fewer trades); confirmed 5 days 0.60 / -17%;
+  P(off) > 0.9 0.56 / -20%; raw VRP < 0 sign 0.46 / -21%; tail intensity
+  0.39 / -20%. The HMM adds real value over the raw VRP sign.
+- **VIX term structure (VIX/VIX3M > 1, 2007+) is a poor timing signal**:
+  0.30 / -24% when combined, and adding it to the HMM makes things worse. It
+  flips too late and too often (15 trades a year).
+- **The calm-year cost is structural.** In years with 0-4 tail days every
+  variant lags SPX by 4.6-7.9 pp a year; the least costly ones also lose most of
+  the gain in bad years. It is the premium paid for the protection.
+- **Out of sample, same rules unchanged:**
+  - Nasdaq-100 (HMM on VXN, from 2003): HMM alone excess Sharpe 0.94 vs B&H
+    0.67, max drawdown -23% vs -54%; TSMOM AND HMM 0.79 / -21% (to 2012: -14%
+    vs -54%). TSMOM alone on Nasdaq since 1986: drawdown -40% vs -83%, 2000-02
+    -6.8% a year vs -35.9%.
+  - Russell 2000 (HMM on RVX, from 2006): its own HMM barely helps (0.33 vs
+    0.31, drawdown -46%), and own TSMOM AND own HMM fails since 2013. But SPX
+    TSMOM AND SPX HMM timing the Russell works: 0.51 vs 0.31, drawdown -28% vs
+    -60%. The regime is a market-wide (SPX/VIX) signal; small-cap vol indices
+    are a worse input.
+
 ## 3. Conclusions
 
 1. **The colleague is right on the numbers.** Run unchanged, the model trails
@@ -254,6 +280,8 @@ Basis: SPX price, T-bill when out of the market, lag 2, 5 bps.
 | `research/trend_x_hmm_robustness.py` | Lookback grid and block bootstrap for AND |
 | `research/slow_hmm.py` | Slow weekly regime HMM (2 or 3 states) |
 | `research/multiscale.py` | Slow HMM, graded exposure, vol targeting, tail buckets |
+| `research/round3_fast_layer.py` | Fast-layer variants (confirmation, VRP sign, tails, VIX term structure) |
+| `research/oos_indices.py` | Same rules on Nasdaq-100 and Russell 2000 |
 
 Outputs (tables and charts) are in `research/output/`. Data is in `data/`.
 `research/README.md` has the run commands. Run order: `era_vol_study.py`, then

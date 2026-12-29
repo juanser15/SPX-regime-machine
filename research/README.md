@@ -83,3 +83,8 @@ Run from `research/` after `hmm_90s_test.py`. Extra data: `data/baa10y.csv`,
   window, filtered probability), labels to `slow_hmm_<k>state.csv`.
 - `multiscale.py`: slow HMM vs trend since 1960; background x fast HMM with
   AND and graded exposure; vol targeting; tail buckets.
+- `round3_fast_layer.py`: fast-layer variants under TSMOM AND (confirmation
+  days, probability threshold, raw VRP, tail intensity, VIX/VIX3M).
+- `oos_indices.py`: same rules on Nasdaq-100 (VXN) and Russell 2000 (RVX).
+  Extra data: `data/vix3m.csv`, `ndx.csv`, `rut.csv` (Yahoo), `vxn_fred.csv`,
+  `rvx_fred.csv` (FRED).

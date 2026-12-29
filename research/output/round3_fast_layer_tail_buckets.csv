@@ -1,0 +1,4 @@
+bucket,years,TSMOM AND HMM,TSMOM AND HMM confirm 3d,TSMOM AND HMM confirm 5d,TSMOM AND HMM p>0.9,TSMOM AND HMM separated,TSMOM AND VRP < 0,TSMOM AND Tail intensity,TSMOM AND VIX term structure,TSMOM AND HMM or TS,TSMOM AND HMM or tails
+0-4 (calm),22,-6.29,-5.36,-5.77,-6.44,-4.66,-6.37,-4.65,-7.92,-6.71,-6.86
+5-12,9,6.26,5.93,5.18,5.18,2.43,1.71,-1.76,-6.41,-0.72,3.61
+13+,4,10.81,10.68,10.98,10.31,5.45,10.47,1.81,4.97,7.75,4.53
